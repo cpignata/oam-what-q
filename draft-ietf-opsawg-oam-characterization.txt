@@ -6,13 +6,13 @@ OPS Area Working Group                                      C. Pignataro
 Internet-Draft                                      Blue Fern Consulting
 Updates: 6291 (if approved)                                    A. Farrel
 Intended status: Best Current Practice                Old Dog Consulting
-Expires: 1 March 2026                                         T. Mizrahi
+Expires: 14 March 2026                                        T. Mizrahi
                                                                   Huawei
-                                                          28 August 2025
+                                                       10 September 2025
 
 
                   Guidelines for Characterizing "OAM"
-               draft-ietf-opsawg-oam-characterization-10
+               draft-ietf-opsawg-oam-characterization-11
 
 Abstract
 
@@ -23,16 +23,13 @@ Abstract
    well understood, the same qualifier may be interpreted differently in
    different contexts.  A case in point is the qualifiers "in-band" and
    "out-of-band" which have their origins in the radio lexicon, and
-   which have been extrapolated into other communication networks.
+   which have been extrapolated into other communication networks.  This
+   document recommends not to use these two terms when referring to OAM.
 
    This document considers some common qualifiers and modifiers that are
    prepended, within the context of packet networks, to the OAM
    abbreviation and lays out guidelines for their use in future IETF
    work.
-
-   This document updates RFC 6291 by adding to the guidelines for the
-   use of the term "OAM".  It does not modify any other part of RFC
-   6291.
 
 Status of This Memo
 
@@ -49,13 +46,16 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 March 2026.
+   This Internet-Draft will expire on 14 March 2026.
 
 
 
-Pignataro, et al.         Expires 1 March 2026                  [Page 1]
+
+
+
+Pignataro, et al.         Expires 14 March 2026                 [Page 1]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
 Copyright Notice
@@ -77,7 +77,7 @@ Table of Contents
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
    2.  In-Band and Out-of-Band OAM . . . . . . . . . . . . . . . . .   3
    3.  Terminology and Guidance  . . . . . . . . . . . . . . . . . .   3
-     3.1.  Active, Passive, Hybrid, and In-Data-Packet OAM . . . . .   4
+     3.1.  Active, Passive, and Hybrid OAM . . . . . . . . . . . . .   4
      3.2.  Path Followed OAM . . . . . . . . . . . . . . . . . . . .   5
      3.3.  Packet Forwarding Treatment OAM . . . . . . . . . . . . .   6
      3.4.  Using Multiple Criteria . . . . . . . . . . . . . . . . .   6
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Pignataro, et al.         Expires 1 March 2026                  [Page 2]
+Pignataro, et al.         Expires 14 March 2026                 [Page 2]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
    This document updates [RFC6291] by adding to the guidelines for the
@@ -165,9 +165,9 @@ Internet-Draft             Characterizing OAM                August 2025
 
 
 
-Pignataro, et al.         Expires 1 March 2026                  [Page 3]
+Pignataro, et al.         Expires 14 March 2026                 [Page 3]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
    The terminology presented in this section classifies OAM according to
@@ -175,7 +175,7 @@ Internet-Draft             Characterizing OAM                August 2025
    mode; whether it follows the same path as data traffic; and whether
    it receives the same treatment as data traffic.
 
-3.1.  Active, Passive, Hybrid, and In-Data-Packet OAM
+3.1.  Active, Passive, and Hybrid OAM
 
    [RFC7799] provides clear definitions for active and passive
    performance assessment, enabling the construction of metrics and
@@ -187,25 +187,29 @@ Internet-Draft             Characterizing OAM                August 2025
    the terms of [RFC7799].
 
    Active OAM:
-      Depends on dedicated OAM packets.
+      Uses dedicated OAM packets.
 
    Passive OAM:
-      Depends solely on the observation of one or more existing data
-      packet streams and does not use dedicated OAM packets.
+      Relies on the observation of one or more existing data packet
+      streams and does not use dedicated OAM packets and does not modify
+      data packets.
 
    Hybrid OAM:
-      Uses augmentation or modification of the packet stream.  [RFC7799]
-      makes a distinction between Hybrid Type I, referring to a single
-      stream of interest, and Hybrid Type II, referring to two or more
-      streams of interest.
+      Uses a combination of Active Methods and Passive Methods, which
+      may include augmentation or modification of the stream of
+      interest.  [RFC7799] makes a distinction between Hybrid Type I,
+      referring to a single stream of interest, and Hybrid Type II,
+      referring to two or more streams of interest.
 
    This document defines the term In-Data-Packet OAM as a more specific
    and narrowly scoped instance within the broader category of Hybrid
-   OAM.
+   OAM.  This new term allows for a more fine-grained classification of
+   OAM mechanisms, as the broad category of Hybrid OAM includes a
+   diverse set of possible OAM methods.
 
    In-Data-Packet OAM:
-      The OAM information is carried in the packets that also carry the
-      data traffic.  This is a specific case of Hybrid OAM.  It was
+      OAM-related information is carried in the packets that also carry
+      the data traffic.  This is a specific case of Hybrid OAM.  It was
       sometimes referred to as "in-band".
 
    The following examples illustrate the terms Active, Passive, Hybrid,
@@ -215,16 +219,15 @@ Internet-Draft             Characterizing OAM                August 2025
       "Active OAM", since they are described as "An MPLS echo request/
       reply is a (possibly MPLS-labeled) IPv4 or IPv6 UDP packet".
 
+
+
+Pignataro, et al.         Expires 14 March 2026                 [Page 4]
+
+Internet-Draft             Characterizing OAM             September 2025
+
+
    *  Monitoring a packet stream by maintaining counters for the packets
       within the stream is an example of "Passive OAM".
-
-
-
-
-Pignataro, et al.         Expires 1 March 2026                  [Page 4]
-
-Internet-Draft             Characterizing OAM                August 2025
-
 
    *  An example of "Hybrid OAM" that is also "In-Data-Packet OAM", is
       an IOAM [RFC9197] trace option that is incorporated into data
@@ -242,8 +245,9 @@ Internet-Draft             Characterizing OAM                August 2025
    *  An example of "Hybrid OAM" which is not classified as "In-Data-
       Packet OAM" is Direct loss measurement [RFC6374], in which user
       packets are not modified by the protocol.  Instead, OAM packets
-      are used to exchange information about user packet counters,
-      allowing for packet loss computation.
+      are used for carrying information about observed network
+      characteristics, namely user packet counter values, allowing for
+      packet loss computation.
 
    *  Another example of "Hybrid OAM" which is not "In-Data-Packet OAM"
       is the case where a packet stream is (actively) generated while an
@@ -257,17 +261,14 @@ Internet-Draft             Characterizing OAM                August 2025
       data traffic.
 
    Non-Path-Congruent OAM:
-      The OAM information does not follow the exact same path as the
-      observed data traffic.  This can also be called Path-Incongruent
-      OAM.
+      The OAM information is not guaranteed to follow the exact same
+      path as the observed data traffic.  This can also be called Path-
+      Incongruent OAM.
 
    In this document, the term "path-congruent packets" describes packets
    that follow the exact same path (i.e., traverse the same nodes and
    links) within a network.  Note that this definition does not describe
    how the packets are treated in queues within the nodes on the path.
-   A further concept, "equal-forwarding-treatment" describes how path-
-   congruent packets receive the same forwarding treatment (e.g.,
-   Quality of Service (QoS)).
 
    An example of "Path-Congruent OAM" is the Virtual Circuit
    Connectivity Verification (VCCV) Type 1 [RFC5085], which was also
@@ -276,10 +277,9 @@ Internet-Draft             Characterizing OAM                August 2025
 
 
 
-
-Pignataro, et al.         Expires 1 March 2026                  [Page 5]
+Pignataro, et al.         Expires 14 March 2026                 [Page 5]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
 3.3.  Packet Forwarding Treatment OAM
@@ -289,8 +289,8 @@ Internet-Draft             Characterizing OAM                August 2025
       as user data packets.
 
    Different-Forwarding-Treatment OAM:
-      The OAM packets receive different forwarding (e.g., QoS) treatment
-      as user data packets.
+      The OAM packets might receive different forwarding (e.g., QoS)
+      treatment than user data packets.
 
    The motivation for Equal-Forwarding-Treatment OAM lies in the desire
    to ensure that OAM packets experience the same network conditions as
@@ -333,9 +333,9 @@ Internet-Draft             Characterizing OAM                August 2025
 
 
 
-Pignataro, et al.         Expires 1 March 2026                  [Page 6]
+Pignataro, et al.         Expires 14 March 2026                 [Page 6]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
    In some cases, certain criteria are not relevant, or not all
@@ -389,9 +389,9 @@ Internet-Draft             Characterizing OAM                August 2025
 
 
 
-Pignataro, et al.         Expires 1 March 2026                  [Page 7]
+Pignataro, et al.         Expires 14 March 2026                 [Page 7]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
 4.  Security Considerations
@@ -417,8 +417,9 @@ Internet-Draft             Characterizing OAM                August 2025
    Richardson, Stewart Bryant, Greg Mirsky, Med Boucadair, Loa
    Andersson, Thomas Graf, Alex Huang Feng, Xiao Min, Dhruv Dhody, Henk
    Birkholz, Alex Huang Feng, Tom Petch, Roni Even, Tim Chown, Marcus
-   Ihlar, Med Boucadair, and Benoit Claise for their thorough review and
-   useful feedback comments that greatly improved this document.
+   Ihlar, Med Boucadair, Benoit Claise, Thomas Graf and Chongfeng Xie
+   for their thorough review and useful feedback comments that greatly
+   improved this document.
 
 7.  References
 
@@ -439,17 +440,19 @@ Internet-Draft             Characterizing OAM                August 2025
               <https://datatracker.ietf.org/doc/html/draft-ietf-raw-
               architecture-30>.
 
+
+
+
+
+
+Pignataro, et al.         Expires 14 March 2026                 [Page 8]
+
+Internet-Draft             Characterizing OAM             September 2025
+
+
    [I-D.kumar-ippm-ifa]
               Kumar, J., Anubolu, S., Lemon, J., Manur, R., Holbrook,
               H., Ghanwani, A., Cai, D., Ou, H., Li, Y., and X. Wang,
-
-
-
-Pignataro, et al.         Expires 1 March 2026                  [Page 8]
-
-Internet-Draft             Characterizing OAM                August 2025
-
-
               "Inband Flow Analyzer", Work in Progress, Internet-Draft,
               draft-kumar-ippm-ifa-08, 26 April 2024,
               <https://datatracker.ietf.org/doc/html/draft-kumar-ippm-
@@ -494,17 +497,18 @@ Internet-Draft             Characterizing OAM                August 2025
               DOI 10.17487/RFC7276, June 2014,
               <https://www.rfc-editor.org/info/rfc7276>.
 
+
+
+
+
+Pignataro, et al.         Expires 14 March 2026                 [Page 9]
+
+Internet-Draft             Characterizing OAM             September 2025
+
+
    [RFC7799]  Morton, A., "Active and Passive Metrics and Methods (with
               Hybrid Types In-Between)", RFC 7799, DOI 10.17487/RFC7799,
               May 2016, <https://www.rfc-editor.org/info/rfc7799>.
-
-
-
-
-Pignataro, et al.         Expires 1 March 2026                  [Page 9]
-
-Internet-Draft             Characterizing OAM                August 2025
-
 
    [RFC8029]  Kompella, K., Swallow, G., Pignataro, C., Ed., Kumar, N.,
               Aldrin, S., and M. Chen, "Detecting Multiprotocol Label
@@ -535,10 +539,9 @@ Internet-Draft             Characterizing OAM                August 2025
 
 Appendix A.  Examples of the Use of the Term In-Band
 
-   While several instances of the term "in-band" were discussed
-   throughout the document, this appendix provides additional examples.
-   These are intended to highlight the varying interpretations of the
-   term across different contexts.
+   This appendix provides a few examples of the use of the term "in-
+   band".  These are intended to highlight the varying interpretations
+   of the term across different contexts.
 
    In-Data-Packet OAM was in some cases referred to as "in-band".
    Initially, "In situ OAM" [RFC9197] was also referred to as "In-band
@@ -554,12 +557,9 @@ Appendix A.  Examples of the Use of the Term In-Band
 
 
 
-
-
-
-Pignataro, et al.         Expires 1 March 2026                 [Page 10]
+Pignataro, et al.         Expires 14 March 2026                [Page 10]
 
-Internet-Draft             Characterizing OAM                August 2025
+Internet-Draft             Characterizing OAM             September 2025
 
 
    Path-Congruent OAM was sometimes referred to as "in-band".  As
@@ -613,4 +613,4 @@ Authors' Addresses
 
 
 
-Pignataro, et al.         Expires 1 March 2026                 [Page 11]
+Pignataro, et al.         Expires 14 March 2026                [Page 11]
