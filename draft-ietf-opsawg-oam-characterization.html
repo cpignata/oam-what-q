@@ -16,31 +16,34 @@
       understood, the same qualifier may be interpreted differently in
       different contexts. A case in point is the qualifiers "in-band" and
       "out-of-band" which have their origins in the radio lexicon, and which
-      have been extrapolated into other communication networks. 
+      have been extrapolated into other communication networks.
+      This document recommends not to use these two terms when referring to 
+      OAM. 
        This document considers some common qualifiers and modifiers that are
       prepended, within the context of packet networks, to the OAM
       abbreviation and lays out guidelines for their use in future IETF
       work. 
-       This document updates RFC 6291 by adding to the guidelines for the
-      use of the term "OAM". It does not modify any other part of RFC
-      6291. 
+       This document updates   by adding to the
+      guidelines for the use of the term "OAM". It does not modify any other
+      part of  . 
     ' name="description">
-<meta content="xml2rfc 3.28.1" name="generator">
-<meta content="draft-ietf-opsawg-oam-characterization-10" name="ietf.draft">
+<meta content="xml2rfc 3.30.2" name="generator">
+<meta content="draft-ietf-opsawg-oam-characterization-12" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.28.1
-    Python 3.9.6
-    ConfigArgParse 1.7
+  xml2rfc 3.30.2
+    Python 3.12.3
+    ConfigArgParse 1.7.1
     google-i18n-address 3.1.1
     intervaltree 3.1.0
     Jinja2 3.1.6
-    lxml 5.3.2
-    platformdirs 4.3.7
+    lxml 6.0.1
+    platformdirs 4.4.0
     pycountry 24.6.1
     PyYAML 6.0.2
-    requests 2.32.3
-    setuptools 78.1.0
+    requests 2.32.5
+    setuptools 80.9.0
     wcwidth 0.2.13
+    weasyprint 65.0
 -->
 <link href="draft-ietf-opsawg-oam-characterization.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -173,6 +176,12 @@ div {
 }
 svg {
   display: block;
+}
+@media print {
+  svg {
+    max-height: 850px;
+    max-width: 660px;
+  }
 }
 svg[font-family~="serif" i], svg [font-family~="serif" i] {
   font-family: var(--font-serif);
@@ -1196,6 +1205,7 @@ dl > dd > dl {
 /* This should match the element list in writer.text.TextWriter.render_dl() */
 dd > div.artwork:first-child,
 dd > aside:first-child,
+dd > blockquote:first-child,
 dd > figure:first-child,
 dd > ol:first-child,
 dd > div.sourcecode:first-child,
@@ -1220,16 +1230,15 @@ li > p:last-of-type:only-child {
 <script type="application/javascript">async function addMetadata(){try{const e=document.styleSheets[0].cssRules;for(let t=0;t<e.length;t++)if(/#identifiers/.exec(e[t].selectorText)){const a=e[t].cssText.replace("#identifiers","#external-updates");document.styleSheets[0].insertRule(a,document.styleSheets[0].cssRules.length)}}catch(e){console.log(e)}const e=document.getElementById("external-metadata");if(e)try{var t,a="",o=function(e){const t=document.getElementsByTagName("meta");for(let a=0;a<t.length;a++)if(t[a].getAttribute("name")===e)return t[a].getAttribute("content");return""}("rfc.number");if(o){t="https://www.rfc-editor.org/rfc/rfc"+o+".json";try{const e=await fetch(t);a=await e.json()}catch(e){t=document.URL.indexOf("html")>=0?document.URL.replace(/html$/,"json"):document.URL+".json";const o=await fetch(t);a=await o.json()}}if(!a)return;e.style.display="block";const s="",d="https://datatracker.ietf.org/doc",n="https://datatracker.ietf.org/ipr/search",c="https://www.rfc-editor.org/info",l=a.doc_id.toLowerCase(),i=a.doc_id.slice(0,3).toLowerCase(),f=a.doc_id.slice(3).replace(/^0+/,""),u={status:"Status",obsoletes:"Obsoletes",obsoleted_by:"Obsoleted By",updates:"Updates",updated_by:"Updated By",see_also:"See Also",errata_url:"Errata"};let h="<dl style='overflow:hidden' id='external-updates'>";["status","obsoletes","obsoleted_by","updates","updated_by","see_also","errata_url"].forEach(e=>{if("status"==e){a[e]=a[e].toLowerCase();var t=a[e].split(" "),o=t.length,w="",p=1;for(let e=0;e<o;e++)p<o?w=w+r(t[e])+" ":w+=r(t[e]),p++;a[e]=w}else if("obsoletes"==e||"obsoleted_by"==e||"updates"==e||"updated_by"==e){var g,m="",b=1;g=a[e].length;for(let t=0;t<g;t++)a[e][t]&&(a[e][t]=String(a[e][t]).toLowerCase(),m=b<g?m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>, ":m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>",b++);a[e]=m}else if("see_also"==e){var y,L="",C=1;y=a[e].length;for(let t=0;t<y;t++)if(a[e][t]){a[e][t]=String(a[e][t]);var _=a[e][t].slice(0,3),v=a[e][t].slice(3).replace(/^0+/,"");L=C<y?"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>, ":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>, ":"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>",C++}a[e]=L}else if("errata_url"==e){var R="";R=a[e]?R+"<a href='"+a[e]+"'>Errata exist</a> | <a href='"+d+"/"+l+"'>Datatracker</a>| <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>":"<a href='"+d+"/"+l+"'>Datatracker</a> | <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>",a[e]=R}""!=a[e]?"Errata"==u[e]?h+=`<dt>More info:</dt><dd>${a[e]}</dd>`:h+=`<dt>${u[e]}:</dt><dd>${a[e]}</dd>`:"Errata"==u[e]&&(h+=`<dt>More info:</dt><dd>${a[e]}</dd>`)}),h+="</dl>",e.innerHTML=h}catch(e){console.log(e)}else console.log("Could not locate metadata <div> element");function r(e){return e.charAt(0).toUpperCase()+e.slice(1)}}window.removeEventListener("load",addMetadata),window.addEventListener("load",addMetadata);</script>
 </head>
 <body class="xml2rfc">
-<script src="metadata.min.js"></script>
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Characterizing OAM</td>
-<td class="right">August 2025</td>
+<td class="right">September 2025</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Pignataro, et al.</td>
-<td class="center">Expires 1 March 2026</td>
+<td class="center">Expires 15 March 2026</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1239,18 +1248,18 @@ li > p:last-of-type:only-child {
 <dt class="label-workgroup">Workgroup:</dt>
 <dd class="workgroup">OPS Area Working Group</dd>
 <dt class="label-internet-draft">Internet-Draft:</dt>
-<dd class="internet-draft">draft-ietf-opsawg-oam-characterization-10</dd>
+<dd class="internet-draft">draft-ietf-opsawg-oam-characterization-12</dd>
 <dt class="label-updates">Updates:</dt>
 <dd class="updates">
 <a href="https://www.rfc-editor.org/rfc/rfc6291" class="eref">6291</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2025-08-28" class="published">28 August 2025</time>
+<time datetime="2025-09-11" class="published">11 September 2025</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Best Current Practice</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-03-01">1 March 2026</time></dd>
+<dd class="expires"><time datetime="2026-03-15">15 March 2026</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1278,14 +1287,16 @@ li > p:last-of-type:only-child {
       understood, the same qualifier may be interpreted differently in
       different contexts. A case in point is the qualifiers "in-band" and
       "out-of-band" which have their origins in the radio lexicon, and which
-      have been extrapolated into other communication networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+      have been extrapolated into other communication networks.
+      This document recommends not to use these two terms when referring to 
+      OAM.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">This document considers some common qualifiers and modifiers that are
       prepended, within the context of packet networks, to the OAM
       abbreviation and lays out guidelines for their use in future IETF
       work.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
-<p id="section-abstract-3">This document updates RFC 6291 by adding to the guidelines for the
-      use of the term "OAM". It does not modify any other part of RFC
-      6291.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
+<p id="section-abstract-3">This document updates <span>[<a href="#RFC6291" class="cite xref">RFC6291</a>]</span> by adding to the
+      guidelines for the use of the term "OAM". It does not modify any other
+      part of <span>[<a href="#RFC6291" class="cite xref">RFC6291</a>]</span>.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1306,7 +1317,7 @@ li > p:last-of-type:only-child {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 1 March 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 15 March 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1345,7 +1356,7 @@ li > p:last-of-type:only-child {
             <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-terminology-and-guidance" class="internal xref">Terminology and Guidance</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
-                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-active-passive-hybrid-and-i" class="internal xref">Active, Passive, Hybrid, and In-Data-Packet OAM</a></p>
+                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-active-passive-and-hybrid-o" class="internal xref">Active, Passive, and Hybrid OAM</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
                 <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-path-followed-oam" class="internal xref">Path Followed OAM</a></p>
@@ -1403,9 +1414,6 @@ li > p:last-of-type:only-child {
       some common qualifiers and modifiers that are prepended to the OAM
       abbreviation, and lays out guidelines for their use in future IETF work
       to achieve consistent and unambiguous characterization.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">This document updates <span>[<a href="#RFC6291" class="cite xref">RFC6291</a>]</span> by adding to the
-      guidelines for the use of the term "OAM". It does not modify any other
-      part of <span>[<a href="#RFC6291" class="cite xref">RFC6291</a>]</span>.<a href="#section-1-3" class="pilcrow">¶</a></p>
 </section>
 <div id="band">
 <section id="section-2">
@@ -1457,8 +1465,8 @@ li > p:last-of-type:only-child {
       mode; whether it follows the same path as data traffic; and whether it 
       receives the same treatment as data traffic.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <section id="section-3.1">
-        <h3 id="name-active-passive-hybrid-and-i">
-<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-active-passive-hybrid-and-i" class="section-name selfRef">Active, Passive, Hybrid, and In-Data-Packet OAM</a>
+        <h3 id="name-active-passive-and-hybrid-o">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-active-passive-and-hybrid-o" class="section-name selfRef">Active, Passive, and Hybrid OAM</a>
         </h3>
 <p id="section-3.1-1"><span>[<a href="#RFC7799" class="cite xref">RFC7799</a>]</span> provides clear definitions for active and
         passive performance assessment, enabling the construction of metrics
@@ -1472,33 +1480,37 @@ li > p:last-of-type:only-child {
 <span class="break"></span><dl class="dlParallel" id="section-3.1-2">
           <dt id="section-3.1-2.1">Active OAM:</dt>
           <dd style="margin-left: 1.5em" id="section-3.1-2.2">
-            <br> Depends on dedicated OAM
+            <br> Uses dedicated OAM
             packets.<a href="#section-3.1-2.2" class="pilcrow">¶</a>
 </dd>
           <dd class="break"></dd>
 <dt id="section-3.1-2.3">Passive OAM:</dt>
           <dd style="margin-left: 1.5em" id="section-3.1-2.4">
-            <br> Depends solely on the observation
+            <br> Relies on the observation
             of one or more existing data packet streams and does not use
-            dedicated OAM packets.<a href="#section-3.1-2.4" class="pilcrow">¶</a>
+            dedicated OAM packets and does not modify data packets.<a href="#section-3.1-2.4" class="pilcrow">¶</a>
 </dd>
           <dd class="break"></dd>
 <dt id="section-3.1-2.5">Hybrid OAM:</dt>
           <dd style="margin-left: 1.5em" id="section-3.1-2.6">
-            <br> Uses augmentation or modification
-            of the packet stream. <span>[<a href="#RFC7799" class="cite xref">RFC7799</a>]</span> makes a distinction
-            between Hybrid Type I, referring to a single stream of interest,
-            and Hybrid Type II, referring to two or more streams of interest.<a href="#section-3.1-2.6" class="pilcrow">¶</a>
+            <br> Uses a combination of Active 
+            Methods and Passive Methods, which may include augmentation or 
+            modification of the stream of interest. <span>[<a href="#RFC7799" class="cite xref">RFC7799</a>]</span> 
+            makes a distinction between Hybrid Type I, referring to a single 
+            stream of interest, and Hybrid Type II, referring to two or more 
+            streams of interest.<a href="#section-3.1-2.6" class="pilcrow">¶</a>
 </dd>
         <dd class="break"></dd>
 </dl>
 <p id="section-3.1-3">This document defines the term In-Data-Packet OAM as a more specific and
         narrowly scoped instance within the broader category of Hybrid
-        OAM.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
+        OAM. This new term allows for a more fine-grained classification of OAM 
+        mechanisms, as the broad category of Hybrid OAM includes a diverse set of 
+        possible OAM methods.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-3.1-4">
           <dt id="section-3.1-4.1">In-Data-Packet OAM:</dt>
           <dd style="margin-left: 1.5em" id="section-3.1-4.2">
-            <br>The OAM information is carried
+            <br>OAM-related information is carried
             in the packets that also carry the data traffic. This is a 
             specific case of Hybrid OAM. It was sometimes referred to as 
             "in-band".<a href="#section-3.1-4.2" class="pilcrow">¶</a>
@@ -1520,7 +1532,7 @@ li > p:last-of-type:only-child {
 </li>
           <li class="normal" id="section-3.1-6.3">
             <p id="section-3.1-6.3.1">An example of "Hybrid OAM" that is also "In-Data-Packet OAM", is 
-           an IOAM <span>[<a href="#RFC9197" class="cite xref">RFC9197</a>]</span> trace option that is incorporated
+           an IOAM (In Situ OAM) <span>[<a href="#RFC9197" class="cite xref">RFC9197</a>]</span> trace option that is incorporated
            into data packets. According to <span>[<a href="#RFC9197" class="cite xref">RFC9197</a>]</span>, IOAM
            '...records OAM information within the packet while the packet 
            traverses a particular network domain. The term "in situ" refers 
@@ -1536,9 +1548,10 @@ li > p:last-of-type:only-child {
           <li class="normal" id="section-3.1-6.5">
             <p id="section-3.1-6.5.1">An example of "Hybrid OAM" which is not classified as "In-Data-Packet
            OAM" is Direct loss measurement <span>[<a href="#RFC6374" class="cite xref">RFC6374</a>]</span>,            
-           in which user packets are not modified by the protocol. Instead,
-           OAM packets are used to exchange information about user packet
-           counters, allowing for packet loss computation.<a href="#section-3.1-6.5.1" class="pilcrow">¶</a></p>
+           in which user packets are not modified by the protocol. Instead, 
+           OAM packets are used for carrying information about observed 
+           network characteristics, namely user packet counter values, 
+           allowing for packet loss computation.<a href="#section-3.1-6.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.1-6.6">
             <p id="section-3.1-6.6.1">Another example of "Hybrid OAM" which is not "In-Data-Packet OAM"
@@ -1563,8 +1576,8 @@ li > p:last-of-type:only-child {
 <dt id="section-3.2-1.3">Non-Path-Congruent OAM:</dt>
           <dd style="margin-left: 1.5em" id="section-3.2-1.4">
             <br>The OAM information
-            does not follow the exact same path as the observed data traffic.
-            This can also be called Path-Incongruent OAM.<a href="#section-3.2-1.4" class="pilcrow">¶</a>
+            is not guaranteed to follow the exact same path as the observed 
+            data traffic. This can also be called Path-Incongruent OAM.<a href="#section-3.2-1.4" class="pilcrow">¶</a>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -1572,9 +1585,7 @@ li > p:last-of-type:only-child {
         packets that follow the exact same path (i.e., traverse the same nodes
         and links) within a network. Note that this definition does not
         describe how the packets are treated in queues within the nodes on the
-        path. A further concept, "equal-forwarding-treatment" describes how
-        path-congruent packets receive the same forwarding treatment (e.g.,
-        Quality of Service (QoS)).<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+        path.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.2-3">An example of "Path-Congruent OAM" is the Virtual Circuit
         Connectivity Verification (VCCV) Type 1 <span>[<a href="#RFC5085" class="cite xref">RFC5085</a>]</span>,
         which was also referred to as In-Band VCCV. The term "congruent" also 
@@ -1595,8 +1606,8 @@ li > p:last-of-type:only-child {
 <dt id="section-3.3-1.3">Different-Forwarding-Treatment OAM:</dt>
           <dd style="margin-left: 1.5em" id="section-3.3-1.4">
             <br>The OAM
-            packets receive different forwarding (e.g., QoS) treatment as user
-            data packets.<a href="#section-3.3-1.4" class="pilcrow">¶</a>
+            packets might receive different forwarding (e.g., QoS) treatment 
+            than user data packets.<a href="#section-3.3-1.4" class="pilcrow">¶</a>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -1645,7 +1656,7 @@ li > p:last-of-type:only-child {
             and does not generate dedicated OAM packets. As such, the
             path congruence and forwarding treatment criteria are not 
             relevant, since no dedicated OAM packets are exchanged between the
-            measurment points.<a href="#section-3.4-4.1.1" class="pilcrow">¶</a></p>
+            measurement points.<a href="#section-3.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.4-4.2">
             <p id="section-3.4-4.2.1">Non-Path-Congruent OAM, by nature, cannot be
@@ -1723,7 +1734,7 @@ li > p:last-of-type:only-child {
       Richardson, Stewart Bryant, Greg Mirsky, Med Boucadair, Loa Andersson,
       Thomas Graf, Alex Huang Feng, Xiao Min, Dhruv Dhody, Henk Birkholz, Alex
       Huang Feng, Tom Petch, Roni Even, Tim Chown, Marcus Ihlar, Med
-      Boucadair, and Benoit Claise for their thorough review and useful
+      Boucadair, Benoit Claise, and Chongfeng Xie for their thorough review and useful
       feedback comments that greatly improved this document.<a href="#section-6-2" class="pilcrow">¶</a></p>
 </section>
 <section id="section-7">
@@ -1814,10 +1825,9 @@ li > p:last-of-type:only-child {
       <h2 id="name-examples-of-the-use-of-the-">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-examples-of-the-use-of-the-" class="section-name selfRef">Examples of the Use of the Term In-Band</a>
       </h2>
-<p id="appendix-A-1">While several instances of the term "in-band" were discussed 
-      throughout the document, this appendix provides additional examples. 
+<p id="appendix-A-1">This appendix provides a few examples of the use of the term "in-band". 
       These are intended to highlight the varying interpretations of the term 
-      across different contexts.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+      across different contexts, which led to the guidelines in this document.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <p id="appendix-A-2">In-Data-Packet OAM was in some cases referred to as "in-band".
       Initially, "In situ OAM" <span>[<a href="#RFC9197" class="cite xref">RFC9197</a>]</span> was also referred
       to as "In-band OAM", but was renamed due to the overloaded meaning of
